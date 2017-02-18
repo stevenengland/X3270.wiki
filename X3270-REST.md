@@ -14,18 +14,43 @@ This line assumes that you have a running x3270 terminal that was started with -
 wc3270 -httpd 6001 +S -utf8 "test.wc3270"
 ```
 In this example UTF8 was turned on and a session with the name test was used.
-Once you brought up the API client you can remote control the x3270 client with ease:
+## Use the API Client
+Once you brought up the API client you can remote control the x3270 terminal with ease:
 ```csharp
 // Check the connection status first
 var response = await this.apiClient.CheckConnectionStatus().ConfigureAwait(false);
 if (response.ErrorText != string.Empty)
    throw new Exception("Ups, something went terribly wrong!");
 // Get the screen in ASCII representation
-var ascii = this.apiClient.Ascii().ConfigureAwait(false);
+var ascii = await this.apiClient.Ascii().ConfigureAwait(false);
 // Check the content
 if (ascii.PayLoad.ToAsciiMatrix()[15][10] == "u")
 {
    // Press "Enter"
-   this.apiClient.Enter().ConfigureAwait(false);
+   await this.apiClient.Enter().ConfigureAwait(false);
+}
+```
+## Make Use of the Status Line
+Every successful command execution of StatusTextApiClient returns the status line in form of properties:
+```csharp
+var response = await this.apiClient.Ascii().ConfigureAwait(false);
+if (response.KeyboardState != "U")
+{
+   // Do something if the keyboard state is not equal to "Unlocked".
+}
+```
+
+## Error Handling
+X3270.Rest also covers exceptions that come along the way.
+```csharp
+try
+{
+   // Try to send a key where you maybe shouldn't ...
+   await this.apiClient.Key('+').ConfigureAwait(false);
+}
+catch (RequestException ex)
+{
+  Console.WriteLine($"An error occured: {ex.Message}");
+  Console.WriteLine($"HTTP status code: {ex.HttpStatusCode}\nInternal error code:{ex.ErrorCode}");
 }
 ```
