@@ -54,3 +54,5 @@ catch (RequestException ex)
   Console.WriteLine($"HTTP status code: {ex.HttpStatusCode}\nInternal error code:{ex.ErrorCode}");
 }
 ```
+## Commands
+A list of supported commands and how you can execute not supported commands is explained [here](https://github.com/stevenengland/X3270/wiki/Commands)
