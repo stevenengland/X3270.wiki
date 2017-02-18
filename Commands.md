@@ -4,6 +4,13 @@ A more detailed description of each can be found under
 * [script actions](http://x3270.bgp.nu/wc3270-script.html)
 * [keymap-callable actions](http://x3270.bgp.nu/x3270-man.html#Keymaps)
 
+All commands support their native arguments to be provided in a strong typed manner.
+
+**Hint:** If you want to provide more complex strings as an argument for example in _String_ command, then do this as follows:
+```csharp
+await this.apiClient.String("\"insert this (wow)\"").ConfigureAwait(false); // Prints 'insert this (wow)' in terminal.
+```
+
 # Supported Actions
 * AnsiText
 * Ascii
