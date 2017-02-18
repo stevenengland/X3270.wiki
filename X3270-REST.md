@@ -39,6 +39,12 @@ if (response.KeyboardState != "U")
    // Do something if the keyboard state is not equal to "Unlocked".
 }
 ```
+## Cancellation Support
+Every command supports cancellation.
+```csharp
+var cts = new CancellationTokenSource(10000); // Ten seconds timeout
+var response = await this.apiClient.Ascii(null, cts.Token).ConfigureAwait(false);
+```
 
 ## Error Handling
 X3270.Rest also covers exceptions that come along the way.
