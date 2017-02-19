@@ -1,4 +1,10 @@
-# Introduction
+# Installation
+You can either download and compile the binaries or just make use of the existing NuGet package. Hit
+```bash
+Install-Package X3270.Rest
+```
+in the command line and you're done.
+
 # Sample Implementation
 ## Create the API Client
 The heart of X3270.Rest is an API client. x3270 offers three different choices to access the REST interface:
