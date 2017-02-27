@@ -1,3 +1,5 @@
+This library might be interesting for all the people that want to replace their legacy DDE or HLLAPI code and are willing to use x3270 client software. X3270.Rest is a wrapper for the standard x3270 HTTP REST interface.
+
 # Installation
 You can either download and compile the binaries or just make use of the existing NuGet package. Hit
 ```bash
